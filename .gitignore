@@ -43,3 +43,4 @@ __pycache__/
 
 # Word 보고서 (바이너리)
 /데이터논문_DOI수집_결과보고서_*.docx
+/DataPaper_DOI_Collection_Report_*.docx
