@@ -40,3 +40,6 @@ __pycache__/
 # 기타 중간 JSON
 /*.json
 !data/*.json
+
+# Word 보고서 (바이너리)
+/데이터논문_DOI수집_결과보고서_*.docx
