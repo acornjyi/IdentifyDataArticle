@@ -33,3 +33,10 @@ BMC 저널의 데이터 논문 DOI 수집은 대규모 API 기반 수집이 불�
 
 6. 데이터 저널별 APC를 수집해 줘.  논문 유형별 APC가 다를 때에는 논문 유형별 APC를 표기하라.
 그리고 해당 저널의 Article processing charge (APC)를 파악해 줘. 그 결과는 'Journals_Summary_0730_APC.xlsx'로 생성하라
+
+
+[추가 발견한 데이터 저널의 DOI 수집]
+7. Springer Nature 출판사에서 출판하는 Discover series 저널 정보를 'ISKO 2019 all data journals.xlsx'를 참조하여 'Discvr' sheet를 생성하여 정리하고, 해당 저널의 'Articles' 웹 페이지를 검색하여 data paper(data note)를 탐색하여 저널별로 data paper의 DOI를 수집하라. 
+EPJ DS 1종 추가
+
+8. 각 선행연구의 리스트별 각 저널 포함 여부 표시 엑셀 만들기
