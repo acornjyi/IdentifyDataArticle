@@ -43,6 +43,7 @@ bmc     = load('bmc_dp_dois.json')         # BMC 26종 웹 크롤링
 nar     = load('nar_d1_dp_dois.json')      # NAR Database Issue (기존 0건 → 정정)
 disc    = load('discover_dp_dois.json')    # Springer Discover series 74종 (신규)
 epjds   = load('epjds_dp_dois.json')       # EPJ Data Science (신규)
+f1000   = load('f1000_family_dp_dois.json')  # F1000 계열 4종 재수집(GENOME_NOTE 포함)
 
 # ── 통합 (Wiley는 TOC 크롤링 결과를 우선 — 실제 유형 라벨로 검증됨) ──────────
 rows = []       # DOI 단위
@@ -145,7 +146,9 @@ for j, v in els_fla.items():
 
 # 남은 28종 (플랫폼별 핸들러)
 for j, v in remain.items():
-    if j in els_fla or j in bmc or j in nar:   # 재수집/정정 결과로 대체
+    if j in els_fla or j in bmc or j in nar or j in f1000:  # 재수집/정정으로 대체
+        continue
+    if j == 'F1000 Research':      # 'F1000Research' 재수집분의 별칭
         continue
     if v.get('error'):
         summary.append({'저널명': j, '출판사': v.get('publisher',''), 'DOI 수집 건수': 0,
@@ -200,6 +203,15 @@ for j, v in nar.items():
          f'EPMC 보완 {v.get("epmc_supplemented",0)}건 | '
          f'★ 기존 "유형 미발행" 판정 정정')[:300],
         batch='2026-08-18 정정')
+
+# F1000 계열 4종 — GENOME_NOTE 누락 정정
+for j, v in f1000.items():
+    add(j, v.get('publisher', 'F1000Research'), v.get('source', ''),
+        v.get('basis', ''), v.get('data_papers', []),
+        (f'유형별={v.get("counts_by_type")} | '
+         f'EuropePMC 대조 {v.get("epmc_total",0)}건 → 보완 {v.get("epmc_supplemented",0)}건 | '
+         f'★ 기존 DATA_NOTE 단독 조회로 GENOME_NOTE 누락분 정정')[:300],
+        batch='2026-08-19 정정')
 
 # Springer Discover series 74종 (신규 조사 대상)
 for j, v in sorted(disc.items()):

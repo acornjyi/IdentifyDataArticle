@@ -3,7 +3,7 @@
 "OriginalPaper, Data Descriptor",7219
 Database Issue article (issue=D1),2664
 Notes on Geographic Distribution,2642
-Data Note,2601
+Data Note,2617
 Full-length article (= Research article),2092
 (단일섹션 데이터지 전수),1058
 Database,928
@@ -22,6 +22,7 @@ Data Resource Profile,134
 Data Release,134
 DATA PAPERS,78
 IUPAC-NIST Solubility Data Series,72
+Genome Note,59
 DATA ARTICLES,52
 "Report, Data Report",40
 Data Papers,35
@@ -30,17 +31,18 @@ DATA SERVICES ARTICLES,17
 DATA SERVICES ARTICLE,15
 Data Paper (Generic),12
 "OriginalPaper, Data Original Article",9
+Data paper (EuropePMC PUB_TYPE=data-paper),6
+Data Paper (Biosciences),5
+Distribution Summary,5
 Data resource profile,5
 DATABASE,5
 Data Articles,5
-Distribution Summary,5
-Data Paper (Biosciences),5
 DATA SERVICES PAPER,3
 Data Resource Profile Update,3
 Database Article,2
 Database Issue article (issue=Supplement_1),2
 DATASET ARTICLES,2
+Data Analysis Paper,1
 DATASET ARTICLE,1
 DATA SERVICE PAPER,1
-Data Analysis Paper,1
 "OriginalPaper, Original Data Article",1
