@@ -17,9 +17,18 @@ D = 'D:/DataPaperStats_260803/'
 OUTD = D + 'data/'
 os.makedirs(OUTD, exist_ok=True)
 
-STAMP = '20260805'
-A_X = D + f'DataPaper_DOI_목록_{STAMP}.xlsx'
-B_X = D + f'기존비데이터저널_DataPaper_DOI_{STAMP}.xlsx'
+import glob
+# 각 산출물의 최신 날짜 파일을 자동 선택 (배치마다 스탬프가 달라짐)
+def latest(pattern):
+    hits = sorted(glob.glob(D + pattern))
+    if not hits:
+        raise FileNotFoundError(pattern)
+    return hits[-1]
+
+A_X = latest('DataPaper_DOI_목록_*.xlsx')
+B_X = latest('기존비데이터저널_DataPaper_DOI_*.xlsx')
+print('데이터저널 파일    :', A_X.split('/')[-1])
+print('비데이터저널 파일  :', B_X.split('/')[-1])
 
 
 def dump(xlsx, sum_name, doi_name, label):

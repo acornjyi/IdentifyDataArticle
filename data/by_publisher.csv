@@ -1,12 +1,12 @@
 ﻿구분,출판사,DOI건수,저널수
 데이터저널,Elsevier,15659,5
 데이터저널,Springer Nature,7498,3
+데이터저널,Oxford University Press,5765,3
 기존 비데이터저널,International Union of Crystallography,4712,1
 데이터저널,Pensoft Publishers,3552,1
 데이터저널,Copernicus,2327,1
 데이터저널,F1000Research,2257,4
 데이터저널,International Union of Crystallography,2077,1
-데이터저널,Oxford University Press,1947,2
 데이터저널,Caltech Library,1845,1
 데이터저널,BioMed Central (Springer Nature),1082,24
 데이터저널,Ubiquity Press,1058,6
@@ -20,7 +20,9 @@
 기존 비데이터저널,Wiley,67,1
 데이터저널,Univ. of Natural Resources and Life Sciences Vienna,53,1
 데이터저널,Wageningen University & Research Library,38,1
+데이터저널,Springer Nature (Discover series),20,12
 기존 비데이터저널,Pensoft,7,1
 데이터저널,JMIR Publications,6,1
 기존 비데이터저널,Ubiquity Press,5,1
 기존 비데이터저널,Springer Open,1,1
+데이터저널,Springer (SpringerOpen),1,1
