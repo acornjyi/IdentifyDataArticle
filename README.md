@@ -45,19 +45,28 @@ OA 상태(OpenAlex → Unpaywall 폴백, 52,893건 해결 = 99.96%): **OA 49,833
 │   ├── METHODOLOGY.md      # 플랫폼별 수집 방법 · 봇 차단 대응 · 판별 근거
 │   └── FINDINGS.md         # 수집 과정에서 교정한 분류 오류·별칭 정리
 ├── data/                   # 수집·집계 결과 (CSV)
-│   ├── dois_expanded.csv                  # 확장 유형 포함 DOI 목록
-│   ├── dois_datajournals.csv              # 데이터저널 DOI 목록
-│   ├── dois_nondatajournals.csv           # 비데이터저널 DOI 목록
+│   │  # ── 통합 목록 v6 (단일 출처) ──
+│   ├── dois_v6.csv                        # 전체 52,914건 + OA 상태
+│   ├── journal_summary_v6.csv             # 저널별 집계 (135종)
+│   ├── by_publisher.csv                   # 출판사별 (19곳)
+│   ├── by_publisher_type.csv              # 출판사 유형별
+│   ├── by_year.csv                        # 연도별
+│   ├── by_article_type.csv                # 유형 라벨별 (80종)
+│   ├── oa_summary.csv                     # OA 상태별
+│   │  # ── 출처별 수집 결과 ──
 │   ├── geodata_dataarticles.csv           # GEO DATA 데이터 논문 (메타데이터 포함)
 │   ├── mdpi_data_descriptor_dois.csv      # MDPI Data — Data Descriptor
 │   ├── kisti2023_datapaper_dois.csv       # 2023 KISTI 크롤 데이터에서 추출
 │   ├── nar_database_issue_dois.csv        # NAR Database Issue
 │   ├── discover_datapaper_dois.csv        # Springer Discover 시리즈
-│   ├── journal_summary_datajournals.csv   # 저널별 수집 현황·근거
-│   ├── journal_summary_nondatajournals.csv
+│   ├── discover_series_journals.csv
 │   ├── observed_article_types.csv         # 관측 유형 라벨 전수 (채택 여부 포함)
-│   ├── by_publisher.csv / by_year.csv / by_article_type.csv
-│   └── discover_series_journals.csv
+│   │  # ── 이전 단계 스냅샷 (v3 통합 이전) ──
+│   ├── dois_expanded.csv                  # 확장 유형 포함 DOI 목록
+│   ├── dois_datajournals.csv              # 데이터저널 DOI 목록
+│   ├── dois_nondatajournals.csv           # 비데이터저널 DOI 목록
+│   ├── journal_summary_datajournals.csv   # 저널별 수집 현황·근거
+│   └── journal_summary_nondatajournals.csv
 ├── figures/                # 시각화 결과 (PNG + 플롯 값 CSV)
 │   ├── publisher_*          # 출판사별 저널당 데이터 논문 분포·추세
 │   ├── top15_*              # 상위 15개 저널 특성
@@ -80,7 +89,8 @@ OA 상태(OpenAlex → Unpaywall 폴백, 52,893건 해결 = 99.96%): **OA 49,833
     ├── collect_expanded_types.py          # 분야 특화 유형 재탐색
     ├── scan_missed_types.py               # 유형 라벨 전수 감사
     ├── build_*.py                         # 결과 엑셀 생성
-    ├── make_repo_data.py                  # 저장소용 CSV 생성
+    ├── make_repo_data_v6.py               # 저장소용 CSV 생성 (v6 기준)
+    ├── make_repo_data.py                  # 〃 (이전 단계 스냅샷용)
     ├── make_report_docx.py / _en.py       # 보고서 생성
     └── plot_*.R                           # R 시각화 (아래 참조)
 ```
@@ -138,8 +148,8 @@ python scripts/collect_nondj_bmc.py
 python scripts/collect_nondj_others.py
 python scripts/build_nondj_excel.py
 
-# 3) 저장소용 집계 CSV
-python scripts/make_repo_data.py
+# 3) 저장소용 집계 CSV (통합 목록 v6 기준)
+python scripts/make_repo_data_v6.py
 
 # 4) 시각화
 Rscript scripts/plot_publisher_datajournals.R
@@ -153,19 +163,27 @@ Rscript scripts/plot_venue_expansion.R
 
 ## 데이터 사전
 
-`data/dois_*.csv`
+`data/dois_v6.csv` — 통합 목록 전체
 
 | 컬럼 | 설명 |
 |---|---|
 | `저널명` | 저널명 (원본 목록 표기) |
-| `출판사` | 출판사 |
+| `출판사` | 수집 당시 표기된 출판사명 |
+| `출판사-통제` | 통제어로 정규화한 출판사명 (집계 기준) |
+| `출판사유형` | Commercial / OA / Society / Institutional Publisher |
 | `DOI` | 데이터 논문 DOI |
 | `출판연도` | 출판 연도 |
 | `연도 구분` | `2000-2026` / `2000년 이전` / `연도 미상` |
 | `논문 유형` | 플랫폼에서 실측한 유형 라벨 (판별 근거) |
 | `제목` | 논문 제목 |
+| `수집 배치` | 어느 수집 회차에서 들어왔는지 |
 | `유형 분류` | 정규화한 분류 (표준 유형 / 분야 특화 / 경계) |
 | `판정 신뢰도` | 높음 / 중간 / 경계 |
+| `OA 여부` | `True` / `False` / 공백(미확인) |
+| `OA 유형` | gold / green / diamond / hybrid / bronze / closed |
+| `OA 출처` | 판정에 쓴 출처 (OpenAlex 또는 Unpaywall) |
+
+출판사명은 동일 기관이 `Oxford University Press` · `OUP` 등으로 달리 적히는 경우가 많아, 원본 표기(`출판사`)를 보존한 채 별도 통제어 컬럼(`출판사-통제`)을 두고 모든 집계는 후자로 수행합니다.
 
 `data/journal_summary_*.csv`
 

@@ -1,28 +1,20 @@
-﻿구분,출판사,DOI건수,저널수
-데이터저널,Elsevier,15659,5
-데이터저널,Springer Nature,7498,3
-데이터저널,Oxford University Press,5765,3
-기존 비데이터저널,International Union of Crystallography,4712,1
-데이터저널,Pensoft Publishers,3552,1
-데이터저널,F1000Research (Taylor & Francis),2338,4
-데이터저널,Copernicus,2327,1
-데이터저널,International Union of Crystallography,2077,1
-데이터저널,Caltech Library,1845,1
-데이터저널,BioMed Central (Springer Nature),1082,24
-데이터저널,Ubiquity Press,1058,6
-데이터저널,Pensoft,823,16
-데이터저널,Wiley,434,4
-기존 비데이터저널,BioMed Central (Springer Nature),434,29
-데이터저널,Museu de Ciències Naturals de Barcelona,208,1
-데이터저널,BGI and Oxford University Press,134,1
-데이터저널,Brill,78,1
-데이터저널,AIP Publishing,72,1
-기존 비데이터저널,Wiley,67,1
-데이터저널,Univ. of Natural Resources and Life Sciences Vienna,53,1
-데이터저널,Wageningen University & Research Library,38,1
-데이터저널,Springer Nature (Discover series),20,12
-기존 비데이터저널,Pensoft,7,1
-데이터저널,JMIR Publications,6,1
-기존 비데이터저널,Ubiquity Press,5,1
-기존 비데이터저널,Springer Open,1,1
-데이터저널,Springer (SpringerOpen),1,1
+﻿출판사-통제,출판사유형,저널수,DOI건수,점유율
+Elsevier,Commercial Publisher,5,15659,29.59
+Springer Nature,Commercial Publisher,70,9121,17.24
+IUCr,Society Publisher,2,6789,12.83
+Pensoft,OA Publisher,28,6117,11.56
+OUP,Commercial Publisher,4,5899,11.15
+F1000Research,OA Publisher,4,2340,4.42
+Copernicus,OA Publisher,1,2327,4.4
+Caltech Library,Institutional Publisher,1,1845,3.49
+MDPI,OA Publisher,1,842,1.59
+Ubiquity Press,OA Publisher,6,669,1.26
+Wiley,Commercial Publisher,5,535,1.01
+GeoAI Data Society,Society Publisher,1,210,0.4
+Museu de Ciències Naturals de Barcelona,Institutional Publisher,1,208,0.39
+Frontiers,OA Publisher,1,106,0.2
+Brill,Commercial Publisher,1,78,0.15
+AIP,Society Publisher,1,72,0.14
+Univ. of Natural Resources and Life Sciences Vienna,Institutional Publisher,1,53,0.1
+Wageningen University & Research Library,Institutional Publisher,1,38,0.07
+JMIR Publications,OA Publisher,1,6,0.01

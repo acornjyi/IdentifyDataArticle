@@ -1,48 +1,81 @@
-﻿논문 유형,DOI건수
-(순수 데이터지 전수 — 개별 유형 라벨 없음),26485
-"OriginalPaper, Data Descriptor",7219
-Database Issue article (issue=D1),2664
-Notes on Geographic Distribution,2642
-Data Note,2617
-Full-length article (= Research article),2092
-(단일섹션 데이터지 전수),1058
-Database,928
-Data Paper,884
-List of Species,687
-Database Issue article (issue=Database),601
-Database Issue article (issue=suppl_1),252
-Data article (pubType=dat),231
-"OriginalPaper, Data Report",229
-Annotated List of Species,218
-Data note,212
-DATA ARTICLE,174
-Database Issue article (issue=90001),162
-Database Issue article (issue=Database issue),137
-Data Resource Profile,134
-Data Release,134
-DATA PAPERS,78
-IUPAC-NIST Solubility Data Series,72
-Genome Note,59
-DATA ARTICLES,52
-"Report, Data Report",40
-Data Papers,35
-DATA PAPER,23
-DATA SERVICES ARTICLES,17
-DATA SERVICES ARTICLE,15
-Data Paper (Generic),12
-"OriginalPaper, Data Original Article",9
-Data paper (EuropePMC PUB_TYPE=data-paper),6
-Data Paper (Biosciences),5
-Distribution Summary,5
-Data resource profile,5
-DATABASE,5
-Data Articles,5
-DATA SERVICES PAPER,3
-Data Resource Profile Update,3
-Database Article,2
-Database Issue article (issue=Supplement_1),2
-DATASET ARTICLES,2
-Data Analysis Paper,1
-DATASET ARTICLE,1
-DATA SERVICE PAPER,1
-"OriginalPaper, Original Data Article",1
+﻿논문 유형,유형분류,판정신뢰도,저널수,DOI건수
+(순수 데이터지 전수 — 개별 유형 라벨 없음),표준 유형,표준 유형,12,26485
+"OriginalPaper, Data Descriptor",표준 유형,표준 유형,1,7219
+Database Issue article (issue=D1),표준 유형,표준 유형,1,2664
+Data Note,표준 유형,표준 유형,19,2647
+Notes on Geographic Distribution,표준 유형,표준 유형,1,2645
+Full-length article (= Research article),표준 유형,표준 유형,2,2092
+Taxonomy & Inventories,생물다양성·생태 데이터 기록,높음,1,1027
+Data Paper,표준 유형,표준 유형,23,989
+Database,표준 유형,표준 유형,53,936
+Data Descriptor,표준 유형,높음,1,842
+List of Species,표준 유형,표준 유형,1,687
+(단일섹션 데이터지 전수),표준 유형,표준 유형,5,664
+Database Issue article (issue=Database),표준 유형,표준 유형,1,601
+Checklist,생물다양성 데이터 기록,높음,13,361
+Database Issue article (issue=suppl_1),표준 유형,표준 유형,1,252
+Data article (pubType=dat),표준 유형,표준 유형,1,231
+"OriginalPaper, Data Report",표준 유형,표준 유형,1,229
+Annotated List of Species,표준 유형,표준 유형,1,218
+Data note,표준 유형,표준 유형,2,212
+DATA ARTICLE,표준 유형,표준 유형,3,178
+Database Issue article (issue=90001),표준 유형,표준 유형,1,162
+Database Issue article (issue=Database issue),표준 유형,표준 유형,1,137
+Data Resource Profile,표준 유형,표준 유형,1,134
+Data Release,표준 유형,표준 유형,1,134
+Data Report,표준 유형,높음,1,106
+Data Article,표준 유형,높음,1,93
+Catalogue,생물다양성·생태 데이터 기록,높음,7,89
+DATA PAPERS,표준 유형,표준 유형,3,78
+Single Taxon Treatment,생물다양성·생태 데이터 기록,높음,1,73
+IUPAC-NIST Solubility Data Series,표준 유형,표준 유형,1,72
+Article,표준 유형,높음,1,62
+Genome Note,표준 유형,표준 유형,1,59
+Original Paper,표준 유형,높음,1,55
+DATA ARTICLES,표준 유형,표준 유형,3,52
+Flora and Funga records,생물다양성 데이터 기록,높음,1,51
+"Report, Data Report",표준 유형,표준 유형,1,40
+Data Papers,표준 유형,표준 유형,1,35
+Species Conservation Profiles,생물다양성·생태 데이터 기록,높음,1,28
+Genome update,게놈 업데이트 데이터 기록,경계,1,24
+DATA PAPER,표준 유형,표준 유형,3,23
+Red List assessments,생물다양성 데이터 기록,높음,1,17
+DATA SERVICES ARTICLES,표준 유형,표준 유형,1,17
+Karyological records,생물다양성 데이터 기록,높음,1,16
+Data Paper (출판사 공고 열거),표준 유형,높음,1,16
+DATA SERVICES ARTICLE,표준 유형,표준 유형,1,15
+Data rescue—collection of precious and laborious in situ observed data,특집(Special Feature) 데이터 논문,중간,1,13
+Data Paper (Generic),표준 유형,표준 유형,2,13
+Genome databases,데이터베이스 논문,높음,1,12
+"OriginalPaper, Data Original Article",표준 유형,표준 유형,1,9
+Genome database,데이터베이스 논문,높음,1,7
+Data paper (EuropePMC PUB_TYPE=data-paper),표준 유형,표준 유형,1,6
+Primer Validation,프라이머 검증 데이터,경계,1,6
+Data Paper (Biosciences),표준 유형,표준 유형,2,6
+Data resource profile,표준 유형,표준 유형,1,5
+Data Articles,,,1,5
+Bibliography,생물다양성·생태 데이터 기록,높음,1,5
+Ecosystem Service Mapping,생태계 서비스 매핑,경계,1,5
+Hazard Map,재해 지도 데이터,경계,1,5
+Distribution Summary,표준 유형,표준 유형,1,5
+DATABASE,표준 유형,표준 유형,2,5
+Species Conservation Profile,생물다양성·생태 데이터 기록,높음,1,4
+Ecosystem Accounting Table,생물다양성·생태 데이터 기록,높음,1,4
+Data Resource Profile Update,표준 유형,표준 유형,1,3
+Species Inventory,생물다양성·생태 데이터 기록,높음,1,3
+DATA SERVICES PAPER,표준 유형,표준 유형,1,3
+Database Article,데이터베이스 논문,높음,2,3
+Ecosystem Inventory,생물다양성·생태 데이터 기록,높음,1,3
+Database Issue article (issue=Supplement_1),표준 유형,표준 유형,1,2
+Flora,생물다양성·생태 데이터 기록,높음,1,2
+Monitoring Schema,모니터링 스키마,경계,2,2
+DATASET ARTICLES,표준 유형,표준 유형,1,2
+Alien Species Profile,생물다양성·생태 데이터 기록,높음,1,1
+DATA SERVICE PAPER,표준 유형,표준 유형,1,1
+Catalogues,생물다양성·생태 데이터 기록,높음,1,1
+Data Analysis Paper,표준 유형,표준 유형,1,1
+DATASET ARTICLE,표준 유형,표준 유형,1,1
+ERGA Genome Report,게놈·모니터링 데이터,높음,1,1
+Genome Database,데이터베이스 논문,높음,1,1
+"OriginalPaper, Original Data Article",표준 유형,표준 유형,1,1
+Special Feature: Data Paper,특집(Special Feature) 데이터 논문,중간,1,1
