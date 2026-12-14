@@ -60,13 +60,7 @@ OA 상태(OpenAlex → Unpaywall 폴백, 52,893건 해결 = 99.96%): **OA 49,833
 │   ├── nar_database_issue_dois.csv        # NAR Database Issue
 │   ├── discover_datapaper_dois.csv        # Springer Discover 시리즈
 │   ├── discover_series_journals.csv
-│   ├── observed_article_types.csv         # 관측 유형 라벨 전수 (채택 여부 포함)
-│   │  # ── 이전 단계 스냅샷 (v3 통합 이전) ──
-│   ├── dois_expanded.csv                  # 확장 유형 포함 DOI 목록
-│   ├── dois_datajournals.csv              # 데이터저널 DOI 목록
-│   ├── dois_nondatajournals.csv           # 비데이터저널 DOI 목록
-│   ├── journal_summary_datajournals.csv   # 저널별 수집 현황·근거
-│   └── journal_summary_nondatajournals.csv
+│   └── observed_article_types.csv         # 관측 유형 라벨 전수 (채택 여부 포함)
 ├── figures/                # 시각화 결과 (PNG + 플롯 값 CSV)
 │   ├── publisher_*          # 출판사별 저널당 데이터 논문 분포·추세
 │   ├── top15_*              # 상위 15개 저널 특성
@@ -90,7 +84,9 @@ OA 상태(OpenAlex → Unpaywall 폴백, 52,893건 해결 = 99.96%): **OA 49,833
     ├── scan_missed_types.py               # 유형 라벨 전수 감사
     ├── build_*.py                         # 결과 엑셀 생성
     ├── make_repo_data_v6.py               # 저장소용 CSV 생성 (v6 기준)
-    ├── make_repo_data.py                  # 〃 (이전 단계 스냅샷용)
+    ├── make_repo_data.py                  # 〃 구버전 — 배치별 엑셀 기준. 실행하면
+    │                                      #   by_publisher/by_year/by_article_type 을
+    │                                      #   이전 단계 값으로 덮어쓰므로 쓰지 말 것
     ├── make_report_docx.py / _en.py       # 보고서 생성
     └── plot_*.R                           # R 시각화 (아래 참조)
 ```
