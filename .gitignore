@@ -48,3 +48,7 @@ __pycache__/
 /ISKO*.xlsx
 /NAR_DatabaseIssue_DOI_*.csv
 /Expnd_DataPaper_DOI_*.csv
+
+# 원고·보고서 Word 파일 (바이너리 — 저장소 범위 밖)
+/Manuscript_*.docx
+/Methods_DataPaper_Identification_EN.docx
