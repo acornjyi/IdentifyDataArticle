@@ -1,0 +1,17 @@
+"cohort","status","n","total"
+"before 2005","Active (last data paper 2025–2026)",8,12
+"before 2005","Fading (last data paper 2023–2024)",2,12
+"before 2005","Inactive (last data paper ≤ 2022)",2,12
+"2005–2009","Active (last data paper 2025–2026)",8,25
+"2005–2009","Fading (last data paper 2023–2024)",3,25
+"2005–2009","Inactive (last data paper ≤ 2022)",14,25
+"2010–2014","Active (last data paper 2025–2026)",21,33
+"2010–2014","Fading (last data paper 2023–2024)",1,33
+"2010–2014","Inactive (last data paper ≤ 2022)",11,33
+"2015–2019","Active (last data paper 2025–2026)",25,34
+"2015–2019","Inactive (last data paper ≤ 2022)",9,34
+"2020–2023","Active (last data paper 2025–2026)",7,17
+"2020–2023","Fading (last data paper 2023–2024)",3,17
+"2020–2023","Inactive (last data paper ≤ 2022)",7,17
+"2024–2026","Active (last data paper 2025–2026)",11,14
+"2024–2026","Fading (last data paper 2023–2024)",3,14

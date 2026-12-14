@@ -24,11 +24,11 @@ pub_colors <- c("Elsevier" = "#E9711C", "Springer Nature" = "#2A6EBB",
 year_from <- 2000
 last_year <- 2026  # 수집 시점(2026-09) 기준 부분 연도
 
-# ---- 한글 글꼴 (Windows) ----
+# ---- 글꼴 (Windows: Calibri) ----
 font_family <- ""
 if (.Platform$OS.type == "windows") {
-  windowsFonts(malgun = windowsFont("Malgun Gothic"))
-  font_family <- "malgun"
+  windowsFonts(calibri = windowsFont("Calibri"))
+  font_family <- "calibri"
 }
 theme_set(theme_minimal(base_size = 11, base_family = font_family) +
             theme(plot.title = element_text(face = "bold"),
@@ -36,7 +36,7 @@ theme_set(theme_minimal(base_size = 11, base_family = font_family) +
                   panel.grid.minor = element_blank(),
                   strip.text = element_text(face = "bold"),
                   legend.position = "bottom"))
-caption_txt <- sprintf("자료: %s · %d년은 수집 시점까지의 부분 연도", xlsx, last_year)
+caption_txt <- sprintf("Source: %s · %d is a partial year (up to the collection date)", xlsx, last_year)
 
 save_plot <- function(p, name, width, height) {
   ggsave(file.path(out_dir, name), p, width = width, height = height,
@@ -79,17 +79,17 @@ p1 <- ggplot(pub_stats, aes(x = publisher, colour = publisher, fill = publisher)
   geom_point(aes(y = max), size = 2.5, shape = 24) +
   geom_point(aes(y = median), size = 3, shape = 21, fill = "white", stroke = 1.2) +
   geom_text(aes(y = max, label = comma(max)), vjust = -1, size = 3.2, show.legend = FALSE) +
-  geom_label(aes(y = mean, label = sprintf("평균 %s", comma(round(mean, 1)))),
+  geom_label(aes(y = mean, label = sprintf("Mean %s", comma(round(mean, 1)))),
              hjust = 0, nudge_x = 0.08, size = 3, colour = "grey20", fill = "white",
              linewidth = 0, family = font_family) +
-  scale_x_discrete(labels = setNames(sprintf("%s\n(저널 %d종)", pub_stats$publisher,
+  scale_x_discrete(labels = setNames(sprintf("%s\n(%d journals)", pub_stats$publisher,
                                              pub_stats$journals), pub_stats$publisher)) +
   scale_y_log10(labels = comma, expand = expansion(mult = c(0, 0.15))) +
   scale_colour_manual(values = pub_colors, guide = "none") +
   scale_fill_manual(values = pub_colors, guide = "none") +
-  labs(title = "출판사별 저널당 데이터 논문 수: 평균·중앙값·최소·최대",
-       subtitle = "막대 = 평균, ○ = 중앙값, ▲/▼ = 최대/최소 (로그 축)",
-       x = NULL, y = "저널당 데이터 논문 수 (log)", caption = caption_txt)
+  labs(title = "Data papers per journal by publisher: mean, median, min and max",
+       subtitle = "Bar = mean, ○ = median, ▲/▼ = max/min (log scale)",
+       x = NULL, y = "Data papers per journal (log)", caption = caption_txt)
 save_plot(p1, "publisher_01_mean_min_max.png", 9, 6)
 
 # 1b. 저널별 분포 (박스플롯 + 개별 저널)
@@ -101,9 +101,9 @@ p2 <- ggplot(journal_n, aes(x = publisher, y = n, colour = publisher)) +
              fill = "white", colour = "black") +
   scale_y_log10(labels = comma) +
   scale_colour_manual(values = pub_colors, guide = "none") +
-  labs(title = "출판사별 저널당 데이터 논문 수 분포",
-       subtitle = "점 = 개별 저널, ◇ = 평균 (로그 축)",
-       x = NULL, y = "저널당 데이터 논문 수 (log)", caption = caption_txt)
+  labs(title = "Distribution of data papers per journal by publisher",
+       subtitle = "Dot = individual journal, ◇ = mean (log scale)",
+       x = NULL, y = "Data papers per journal (log)", caption = caption_txt)
 save_plot(p2, "publisher_02_journal_distribution.png", 9, 6)
 
 # 1c. 출판사 내 저널별 데이터 논문 수 (상위 10종 + 기타)
@@ -114,7 +114,7 @@ journal_top <- journal_n |>
   mutate(rank = row_number(),
          others = sum(rank > top_k),
          label = if_else(rank <= top_k, journal,
-                         sprintf("기타 %d종", first(others)))) |>
+                         sprintf("Others (%d journals)", first(others)))) |>
   group_by(publisher, label) |>
   summarise(n = sum(n), is_other = any(rank > top_k), .groups = "drop") |>
   group_by(publisher) |>
@@ -131,9 +131,9 @@ p3 <- ggplot(journal_top, aes(x = n, y = label, fill = publisher)) +
   scale_x_continuous(labels = comma, expand = expansion(mult = c(0, 0.35))) +
   scale_fill_manual(values = pub_colors, guide = "none") +
   scale_alpha_manual(values = c(`FALSE` = 0.9, `TRUE` = 0.4), guide = "none") +
-  labs(title = sprintf("출판사별 저널의 데이터 논문 수 (상위 %d종)", top_k),
-       subtitle = "괄호 = 출판사 내 비중",
-       x = "데이터 논문 수", y = NULL, caption = caption_txt)
+  labs(title = sprintf("Data papers by journal within each publisher (top %d)", top_k),
+       subtitle = "Parentheses = share within publisher",
+       x = "Data papers", y = NULL, caption = caption_txt)
 save_plot(p3, "publisher_03_journals_ranked.png", 13, 11)
 
 # ---- 2. 연도별 추이 ----
@@ -152,9 +152,9 @@ p4 <- ggplot(pub_year, aes(year, n, colour = publisher)) +
   scale_colour_manual(values = pub_colors, name = NULL) +
   scale_y_continuous(labels = comma) +
   scale_x_continuous(breaks = seq(year_from, last_year, 2)) +
-  labs(title = "출판사별 연도별 데이터 논문 수",
-       subtitle = sprintf("%d–%d (음영 = 부분 연도)", year_from, last_year),
-       x = NULL, y = "데이터 논문 수", caption = caption_txt)
+  labs(title = "Data papers per year by publisher",
+       subtitle = sprintf("%d–%d (shaded = partial year)", year_from, last_year),
+       x = NULL, y = "Data papers", caption = caption_txt)
 save_plot(p4, "publisher_04_yearly_by_publisher.png", 10, 6)
 
 # 2b. 연도별 '활동 저널당' 평균 데이터 논문 수 (해당 연도에 1편 이상 낸 저널 기준)
@@ -170,12 +170,12 @@ p5 <- ggplot(pub_year_mean, aes(year, mean, colour = publisher, fill = publisher
   facet_wrap(~ publisher, ncol = 3, scales = "free_y") +
   scale_colour_manual(values = pub_colors, guide = "none") +
   scale_fill_manual(values = pub_colors, guide = "none") +
-  scale_size_area(max_size = 4, name = "활동 저널 수") +
+  scale_size_area(max_size = 4, name = "Active journals") +
   scale_y_continuous(labels = comma) +
   scale_x_continuous(breaks = seq(year_from, last_year, 5)) +
-  labs(title = "연도별 활동 저널당 평균 데이터 논문 수",
-       subtitle = "선 = 평균, 띠 = 최소~최대, 점 크기 = 해당 연도 활동 저널 수",
-       x = NULL, y = "저널당 데이터 논문 수", caption = caption_txt) +
+  labs(title = "Mean data papers per active journal by year",
+       subtitle = "Line = mean, band = min–max, dot size = journals active that year",
+       x = NULL, y = "Data papers per journal", caption = caption_txt) +
   theme(legend.position = c(0.85, 0.2))
 save_plot(p5, "publisher_05_yearly_mean_per_journal.png", 12, 7)
 
@@ -189,7 +189,7 @@ journal_rank <- journal_n |>
 
 area_df <- dp_recent |>
   left_join(journal_rank, by = c("publisher", "journal")) |>
-  mutate(group = if_else(rank <= top_area, journal, "기타")) |>
+  mutate(group = if_else(rank <= top_area, journal, "Others")) |>
   count(publisher, group, year) |>
   complete(nesting(publisher, group), year = year_from:last_year, fill = list(n = 0))
 
@@ -197,15 +197,15 @@ plot_area <- function(pub) {
   d <- area_df |>
     filter(publisher == pub) |>
     mutate(group = fct_reorder(group, n, sum, .desc = TRUE))
-  if ("기타" %in% d$group) d$group <- fct_relevel(d$group, "기타", after = Inf)
+  if ("Others" %in% d$group) d$group <- fct_relevel(d$group, "Others", after = Inf)
   ggplot(d, aes(year, n, fill = group)) +
     geom_area(colour = "white", linewidth = 0.2) +
     scale_fill_brewer(palette = "Set2", name = NULL) +
     scale_y_continuous(labels = comma) +
     scale_x_continuous(breaks = seq(year_from, last_year, 2)) +
-    labs(title = sprintf("%s: 저널별 연도별 데이터 논문 수", pub),
-         subtitle = sprintf("상위 %d종 + 기타 (누적)", top_area),
-         x = NULL, y = "데이터 논문 수", caption = caption_txt) +
+    labs(title = sprintf("%s: data papers per year by journal", pub),
+         subtitle = sprintf("Top %d journals + others (stacked)", top_area),
+         x = NULL, y = "Data papers", caption = caption_txt) +
     guides(fill = guide_legend(ncol = 2))
 }
 for (pub in publishers) {
@@ -224,10 +224,10 @@ p7 <- ggplot(heat_df, aes(year, journal, fill = n)) +
   facet_grid(publisher ~ ., scales = "free_y", space = "free_y") +
   scale_y_discrete(labels = function(x) sub("___.*$", "", x)) +
   scale_x_continuous(breaks = seq(year_from, last_year, 2), expand = c(0, 0)) +
-  scale_fill_viridis_c(trans = "log10", labels = comma, name = "논문 수 (log)",
+  scale_fill_viridis_c(trans = "log10", labels = comma, name = "Data papers (log)",
                        option = "mako", direction = -1) +
-  labs(title = "저널별 연도별 데이터 논문 수 히트맵",
-       subtitle = sprintf("출판사별 상위 %d종, 빈칸 = 0편", top_k),
+  labs(title = "Data papers by journal and year",
+       subtitle = sprintf("Top %d journals per publisher; blank = 0 papers", top_k),
        x = NULL, y = NULL, caption = caption_txt) +
   theme(panel.grid = element_blank(), strip.text.y = element_text(angle = 0),
         legend.position = "right", axis.text.y = element_text(size = 8))
@@ -247,10 +247,10 @@ p8 <- ggplot(span_df, aes(y = journal, colour = publisher)) +
   facet_grid(publisher ~ ., scales = "free_y", space = "free_y") +
   scale_y_discrete(labels = function(x) sub("___.*$", "", x)) +
   scale_colour_manual(values = pub_colors, guide = "none") +
-  scale_size_area(max_size = 7, labels = comma, name = "총 데이터 논문 수") +
-  labs(title = "저널별 데이터 논문 출판 기간 (첫 해 ~ 최근 해)",
-       subtitle = sprintf("출판사별 상위 %d종", top_k),
-       x = "출판연도", y = NULL, caption = caption_txt) +
+  scale_size_area(max_size = 7, labels = comma, name = "Total data papers") +
+  labs(title = "Publication span of data papers by journal (first to latest year)",
+       subtitle = sprintf("Top %d journals per publisher", top_k),
+       x = "Publication year", y = NULL, caption = caption_txt) +
   theme(strip.text.y = element_text(angle = 0), axis.text.y = element_text(size = 8),
         legend.position = "right")
 save_plot(p8, "publisher_08_journal_active_span.png", 12, 14)
